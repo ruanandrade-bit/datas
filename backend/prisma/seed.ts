@@ -19,12 +19,15 @@ const SEED_MEMBERS = [
 ] as const;
 
 async function main() {
+  const existing = await prisma.member.count();
+  if (existing > 0) {
+    console.log(`Banco já tem ${existing} membros — seed ignorado.`);
+    return;
+  }
   for (const m of SEED_MEMBERS) {
     const admission = m.admission ? new Date(m.admission) : null;
-    await prisma.member.upsert({
-      where: { name: m.name },
-      update: { bday: m.bday, admission },
-      create: { name: m.name, bday: m.bday, admission },
+    await prisma.member.create({
+      data: { name: m.name, bday: m.bday, admission },
     });
   }
   console.log(`Seeded ${SEED_MEMBERS.length} members.`);

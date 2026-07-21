@@ -46,28 +46,25 @@ Abra http://localhost:5173 — a lista deve carregar direto do banco de dados.
 
 ## Deploy
 
-### Backend → Render
+### 1. Backend → Render (banco incluso, quase automático)
 
-1. Suba este repositório para o GitHub (se ainda não estiver).
-2. No [dashboard do Render](https://dashboard.render.com), crie um **Blueprint** apontando para o repositório — ele vai ler o `render.yaml` da raiz automaticamente. Ou crie manualmente um **Web Service** com:
-   - Root Directory: `backend`
-   - Build Command: `npm install && npx prisma generate && npx prisma migrate deploy && npm run build`
-   - Start Command: `node dist/index.js`
-   - Health Check Path: `/api/health`
-3. Configure as variáveis de ambiente no Render:
-   - `DATABASE_URL` → connection string **pooled** do Neon de **produção** (crie um projeto Neon separado do de desenvolvimento).
-   - `CORS_ORIGIN` → a URL do frontend na Vercel (ex: `https://seu-projeto.vercel.app`).
-   - `NODE_ENV` → `production`.
-4. Depois do primeiro deploy, rode o seed uma vez (Render Shell ou `psql` direto no Neon) para popular os membros iniciais.
+O `render.yaml` já cria o banco Postgres, conecta a API a ele, aplica a migração e carrega os dados iniciais sozinho.
 
-⚠️ No plano gratuito do Render, o serviço "dorme" após um tempo sem uso — a primeira requisição depois disso pode demorar de 30 a 60 segundos (o frontend já mostra um aviso de "acordando o servidor" nesse caso).
+1. Entre em https://dashboard.render.com → **New** → **Blueprint**.
+2. Conecte o repositório `datas-time` (autorize o GitHub do Render se pedir).
+3. Clique em **Apply**. O Render cria o banco `team-dates-db` e a API `team-dates-api`.
+4. Espere ficar **Live** e copie a URL da API (ex: `https://team-dates-api.onrender.com`).
 
-### Frontend → Vercel
+Não precisa configurar nenhuma variável de ambiente — o `DATABASE_URL` é conectado automaticamente.
 
-1. Importe o repositório no [Vercel](https://vercel.com/new).
-2. Root Directory: `frontend` (o `vercel.json` já configura build/output).
-3. Variável de ambiente `VITE_API_URL` → a URL pública do backend no Render (ex: `https://team-dates-api.onrender.com`).
-4. Deploy.
+⚠️ Dois pontos do plano gratuito do Render: (a) o banco grátis é **apagado após ~30 dias** — bom pra ver funcionando, mas não é permanente; (b) a API "dorme" após um tempo sem uso, então a primeira visita depois disso pode levar 30–60s (o site mostra um aviso de "acordando o servidor").
+
+### 2. Frontend → Vercel
+
+1. Entre em https://vercel.com/new e importe o repositório `datas-time`.
+2. Em **Root Directory**, selecione `frontend`.
+3. Em **Environment Variables**, adicione `VITE_API_URL` com a URL da API do Render (do passo anterior).
+4. Clique em **Deploy** e abra a URL que a Vercel gerar.
 
 ## Estrutura
 

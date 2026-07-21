@@ -1,16 +1,22 @@
+databases:
+  - name: team-dates-db
+    plan: free
+    databaseName: team_dates
+    user: team_dates
+
 services:
   - type: web
     name: team-dates-api
     runtime: node
     rootDir: backend
     plan: free
-    buildCommand: npm install && npx prisma generate && npx prisma migrate deploy && npm run build
+    buildCommand: npm install --include=dev && npx prisma migrate deploy && npx prisma db seed && npm run build
     startCommand: node dist/index.js
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
-        sync: false
-      - key: CORS_ORIGIN
-        sync: false
+        fromDatabase:
+          name: team-dates-db
+          property: connectionString
       - key: NODE_ENV
         value: production
