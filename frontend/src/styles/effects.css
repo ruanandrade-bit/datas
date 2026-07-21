@@ -1,0 +1,102 @@
+/* Keyframes and effects that don't map cleanly to declarative Tailwind utilities */
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+.animate-dot-pulse { animation: dotPulse 2s ease-in-out infinite; }
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.gradient-text {
+  background: linear-gradient(135deg, #ff2d78, #8b5cf6, #00b4ff, #00ff88);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 6s ease-in-out infinite;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-down { animation: fadeDown 0.8s ease-out both; }
+
+@keyframes heroGlowPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+}
+.animate-hero-glow-pulse { animation: heroGlowPulse 6s ease-in-out infinite; }
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+.animate-scroll-bounce { animation: scrollBounce 2s ease-in-out infinite; }
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-card-reveal { animation: cardReveal 0.6s ease-out both; }
+
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(0, 255, 136, 0.5), 0 0 60px rgba(0, 255, 136, 0.15); }
+}
+.animate-badge-pulse { animation: badgePulse 2s ease-in-out infinite; }
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-modal-fade-in { animation: modalFadeIn 0.3s ease-out; }
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-modal-slide-up { animation: modalSlideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(30px) scale(0.9); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+.animate-toast-in { animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+@keyframes toastOut {
+  to { opacity: 0; transform: translateX(30px) scale(0.9); }
+}
+.animate-toast-out { animation: toastOut 0.3s ease-in forwards; }
+
+@keyframes particleFloat {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(-100px) scale(1); opacity: 0; }
+}
+.animate-particle-float { animation: particleFloat linear infinite; }
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.5); }
+}
+.animate-star-twinkle { animation: starTwinkle ease-in-out infinite; }
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+}
+.animate-heartbeat { animation: heartbeat 1.4s ease-in-out infinite; }
+
+.countdown-ring svg {
+  transform: rotate(-90deg);
+}
+.countdown-ring .progress {
+  transition: stroke-dashoffset 1s ease-out;
+}

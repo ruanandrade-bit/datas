@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "@fontsource/outfit/300.css";
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/outfit/700.css";
+@import "@fontsource/outfit/800.css";
+@import "@fontsource/outfit/900.css";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "./styles/effects.css";
+
+@theme {
+  --color-bg: #06060f;
+  --color-bg-card: rgba(14, 15, 30, 0.65);
+  --color-bg-card-solid: #0e0f1e;
+  --color-bg-glass: rgba(255, 255, 255, 0.03);
+  --color-bg-glass-hover: rgba(255, 255, 255, 0.07);
+  --color-text: #f0f0ff;
+  --color-text-sub: #a3a3c2;
+  --color-text-dim: #5c5c86;
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-border-glow: rgba(255, 255, 255, 0.14);
+  --color-neon-pink: #ff2d78;
+  --color-neon-blue: #00b4ff;
+  --color-neon-purple: #8b5cf6;
+  --color-neon-green: #00ff88;
+  --color-neon-orange: #ff8a00;
+  --color-neon-yellow: #ffe14d;
+  --color-neon-cyan: #00ffe5;
+  --color-neon-red: #ff4757;
+
+  --font-display: "Outfit", sans-serif;
+  --font-mono-display: "Space Grotesk", monospace;
+
+  --shadow-glow-pink: 0 0 40px rgba(255, 45, 120, 0.25);
+  --shadow-glow-blue: 0 0 40px rgba(0, 180, 255, 0.25);
+  --shadow-glow-green: 0 0 40px rgba(0, 255, 136, 0.2);
+  --shadow-glow-purple: 0 4px 20px rgba(139, 92, 246, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: var(--font-display);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.5);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}

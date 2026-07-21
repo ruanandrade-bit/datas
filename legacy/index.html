@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📅 Datas Especiais do Time</title>
+  <meta name="description" content="Calendário de datas especiais do time — aniversários, admissões e celebrações profissionais.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #06060f;
+      --bg-card: rgba(14, 15, 30, 0.65);
+      --bg-card-solid: #0e0f1e;
+      --bg-glass: rgba(255,255,255,0.03);
+      --bg-glass-hover: rgba(255,255,255,0.07);
+      --text: #f0f0ff;
+      --text-sub: #8888aa;
+      --text-dim: #44446a;
+      --border: rgba(255,255,255,0.06);
+      --border-glow: rgba(255,255,255,0.12);
+      --neon-pink: #ff2d78;
+      --neon-blue: #00b4ff;
+      --neon-purple: #8b5cf6;
+      --neon-green: #00ff88;
+      --neon-orange: #ff8a00;
+      --neon-yellow: #ffe14d;
+      --neon-cyan: #00ffe5;
+      --neon-red: #ff4757;
+      --glow-pink: 0 0 40px rgba(255,45,120,0.25);
+      --glow-blue: 0 0 40px rgba(0,180,255,0.25);
+      --glow-green: 0 0 40px rgba(0,255,136,0.2);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ══════════ MESH GRADIENT BG ══════════ */
+    .mesh-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+    .mesh-bg canvas { width: 100%; height: 100%; }
+
+    .stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* ══════════ NAVBAR ══════════ */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 16px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(6,6,15,0.6);
+      backdrop-filter: blur(30px) saturate(1.5);
+      border-bottom: 1px solid var(--border);
+      transition: 0.4s;
+    }
+    .navbar.scrolled { background: rgba(6,6,15,0.92); box-shadow: 0 8px 40px rgba(0,0,0,0.5); }
+    .nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.5px; }
+    .nav-brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--neon-green); box-shadow: 0 0 12px var(--neon-green); animation: dotPulse 2s ease-in-out infinite; }
+    @keyframes dotPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .nav-date { font-size: 13px; color: var(--text-sub); font-family: 'Space Grotesk', monospace; background: rgba(255,255,255,0.05); padding: 6px 16px; border-radius: 100px; border: 1px solid var(--border); }
+
+    /* ══════════ BUTTONS ══════════ */
+    .btn {
+      font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+      padding: 10px 20px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg-glass); color: var(--text); cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+      display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+      backdrop-filter: blur(10px);
+    }
+    .btn:hover { background: var(--bg-glass-hover); border-color: var(--border-glow); transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+      border-color: transparent; color: #fff;
+      box-shadow: 0 4px 20px rgba(139,92,246,0.3);
+    }
+    .btn-primary:hover { box-shadow: 0 6px 30px rgba(139,92,246,0.45); }
+    .btn-danger { color: var(--neon-red); border-color: rgba(255,71,87,0.25); }
+    .btn-danger:hover { background: rgba(255,71,87,0.1); border-color: rgba(255,71,87,0.4); }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+    .btn-icon {
+      width: 36px; height: 36px; padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 10px; font-size: 16px;
+    }
+    .btn-ghost { border-color: transparent; background: transparent; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.06); }
+
+    /* ══════════ MAIN ══════════ */
+    .main { position: relative; z-index: 1; }
+
+    /* ══════════ HERO ══════════ */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 120px 24px 80px; position: relative;
+    }
+    .hero-glow {
+      position: absolute; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      pointer-events: none; animation: heroGlowPulse 6s ease-in-out infinite;
+    }
+    @keyframes heroGlowPulse { 0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.6} 50%{transform:translate(-50%,-50%) scale(1.2);opacity:1} }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px;
+      border-radius: 100px; background: rgba(139,92,246,0.12);
+      border: 1px solid rgba(139,92,246,0.25); font-size: 13px;
+      font-weight: 500; color: #c4b5fd; margin-bottom: 32px; animation: fadeDown 0.8s ease-out;
+    }
+    .hero-badge .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--neon-green); animation: dotPulse 1.5s ease-in-out infinite; }
+    .hero h1 { font-size: clamp(40px,7vw,80px); font-weight: 900; letter-spacing: -2px; line-height: 1.05; margin-bottom: 20px; animation: fadeDown 0.8s ease-out 0.1s both; }
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, #ff2d78, #8b5cf6, #00b4ff, #00ff88);
+      background-size: 300% 300%; -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+      animation: gradientShift 6s ease-in-out infinite;
+    }
+    @keyframes gradientShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+    .hero p { font-size: 18px; color: var(--text-sub); max-width: 500px; line-height: 1.7; animation: fadeDown 0.8s ease-out 0.2s both; }
+    .hero-stats { display: flex; gap: 32px; margin-top: 48px; animation: fadeDown 0.8s ease-out 0.4s both; }
+    .hero-stat { text-align: center; }
+    .hero-stat-value { font-size: 48px; font-weight: 900; font-family: 'Space Grotesk', monospace; line-height: 1; }
+    .hero-stat-value.pink { color: var(--neon-pink); text-shadow: var(--glow-pink); }
+    .hero-stat-value.blue { color: var(--neon-blue); text-shadow: var(--glow-blue); }
+    .hero-stat-value.green { color: var(--neon-green); text-shadow: var(--glow-green); }
+    .hero-stat-label { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; margin-top: 8px; }
+    .scroll-indicator {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--text-dim); font-size: 12px; animation: scrollBounce 2s ease-in-out infinite;
+    }
+    .scroll-indicator .arrow { width: 24px; height: 24px; border-right: 2px solid var(--text-dim); border-bottom: 2px solid var(--text-dim); transform: rotate(45deg); }
+    @keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(10px)} }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ══════════ CONTENT ══════════ */
+    .content { max-width: 1200px; margin: 0 auto; padding: 0 24px 100px; }
+
+    /* ══════════ FILTER BAR ══════════ */
+    .filter-bar {
+      position: sticky; top: 60px; z-index: 50;
+      display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;
+      padding: 16px 0; margin-bottom: 40px;
+      background: rgba(6,6,15,0.7); backdrop-filter: blur(20px); border-radius: 20px;
+    }
+    .filter-btn {
+      font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+      padding: 10px 24px; border-radius: 100px; border: 1px solid var(--border);
+      background: transparent; color: var(--text-sub); cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.4,0,0.2,1); position: relative; overflow: hidden;
+    }
+    .filter-btn::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple), var(--neon-blue));
+      opacity: 0; transition: opacity 0.35s; border-radius: inherit;
+    }
+    .filter-btn span { position: relative; z-index: 1; }
+    .filter-btn:hover { border-color: var(--border-glow); color: var(--text); transform: translateY(-2px); }
+    .filter-btn.active { border-color: transparent; color: #fff; box-shadow: 0 4px 25px rgba(139,92,246,0.35); }
+    .filter-btn.active::before { opacity: 1; }
+
+    /* ══════════ SECTION TITLE ══════════ */
+    .section-title { display: flex; align-items: center; gap: 16px; margin: 64px 0 28px; }
+    .section-title .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+    .section-title .line.right { background: linear-gradient(90deg, transparent, var(--border)); }
+    .section-title h2 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-sub); white-space: nowrap; }
+
+    /* ══════════ SPOTLIGHT ══════════ */
+    .spotlight-section {
+      position: relative; background: linear-gradient(135deg, rgba(0,255,136,0.04), rgba(0,180,255,0.04));
+      border: 1px solid rgba(0,255,136,0.1); border-radius: 24px; padding: 32px;
+      margin-bottom: 48px; overflow: hidden;
+    }
+    .spotlight-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan), var(--neon-blue)); }
+    .spotlight-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    .spotlight-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 100px; background: rgba(0,255,136,0.1); font-size: 13px; font-weight: 700; color: var(--neon-green); }
+    .spotlight-badge .live { width: 8px; height: 8px; border-radius: 50%; background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green); animation: dotPulse 1s ease-in-out infinite; }
+    .spotlight-count { font-size: 13px; color: var(--text-dim); font-family: 'Space Grotesk', monospace; }
+
+    /* ══════════ CARDS GRID ══════════ */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+
+    /* ══════════ EVENT CARD ══════════ */
+    .event-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; display: flex; align-items: center; gap: 16px;
+      transition: all 0.4s cubic-bezier(0.4,0,0.2,1); backdrop-filter: blur(20px);
+      position: relative; overflow: hidden; cursor: default;
+    }
+    .event-card::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit;
+      background: linear-gradient(135deg, rgba(139,92,246,0.06), transparent);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .event-card:hover { transform: translateY(-4px) scale(1.01); border-color: var(--border-glow); box-shadow: 0 12px 50px rgba(0,0,0,0.4); }
+    .event-card:hover::after { opacity: 1; }
+    .event-card:hover .card-actions { opacity: 1; transform: translateX(0); }
+    .event-card.is-today { border-color: rgba(0,255,136,0.3); background: linear-gradient(135deg, rgba(0,255,136,0.06), var(--bg-card)); box-shadow: 0 0 40px rgba(0,255,136,0.08); }
+    .event-card.is-today::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan)); }
+    .event-card.is-soon { border-left: 3px solid var(--neon-orange); }
+    .event-card { opacity: 0; animation: cardReveal 0.6s ease-out forwards; }
+    @keyframes cardReveal { from{opacity:0;transform:translateY(30px) scale(0.96)} to{opacity:1;transform:translateY(0) scale(1)} }
+
+    /* ══════════ CARD ACTIONS ══════════ */
+    .card-actions {
+      display: flex; gap: 4px; position: absolute; top: 10px; right: 10px;
+      z-index: 5; opacity: 0; transform: translateX(10px);
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    @media (hover: none) { .card-actions { opacity: 1; transform: translateX(0); } }
+
+    /* ══════════ AVATAR ══════════ */
+    .avatar {
+      width: 54px; height: 54px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; color: #fff;
+      flex-shrink: 0; position: relative; z-index: 1;
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .event-card:hover .avatar { transform: scale(1.1) rotate(-3deg); }
+    .avatar-glow {
+      position: absolute; inset: -4px; border-radius: 20px;
+      opacity: 0; transition: opacity 0.4s; filter: blur(8px);
+    }
+    .event-card:hover .avatar-glow { opacity: 0.5; }
+    .avatar.bday { background: linear-gradient(135deg, #ff2d78, #ff6b9d); }
+    .avatar.hol { font-size: 26px; }
+
+    /* ══════════ CARD INFO ══════════ */
+    .card-info { flex: 1; min-width: 0; z-index: 1; }
+    .card-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .card-sub { font-size: 12px; color: var(--text-sub); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .card-sub .sep { width: 3px; height: 3px; border-radius: 50%; background: var(--text-dim); flex-shrink: 0; }
+
+    /* ══════════ BADGES ══════════ */
+    .badge {
+      font-family: 'Space Grotesk', monospace; font-size: 11px; font-weight: 700;
+      padding: 6px 14px; border-radius: 100px; white-space: nowrap; flex-shrink: 0;
+      z-index: 1; letter-spacing: 0.03em;
+    }
+    .badge-today { background: var(--neon-green); color: #062a15; box-shadow: 0 0 20px rgba(0,255,136,0.3); animation: badgePulse 2s ease-in-out infinite; }
+    @keyframes badgePulse { 0%,100%{box-shadow:0 0 20px rgba(0,255,136,0.3)} 50%{box-shadow:0 0 30px rgba(0,255,136,0.5),0 0 60px rgba(0,255,136,0.15)} }
+    .badge-soon { background: linear-gradient(135deg, var(--neon-orange), #ffba08); color: #2a1505; }
+    .badge-later { background: rgba(255,255,255,0.06); color: var(--text-sub); border: 1px solid var(--border); }
+
+    /* ══════════ COUNTDOWN RING ══════════ */
+    .countdown-ring { width: 52px; height: 52px; flex-shrink: 0; z-index: 1; position: relative; }
+    .countdown-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .countdown-ring .track { fill: none; stroke: rgba(255,255,255,0.05); stroke-width: 3; }
+    .countdown-ring .progress { fill: none; stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset 1s ease-out; }
+    .countdown-ring .days-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Space Grotesk', monospace; font-weight: 700; font-size: 14px; line-height: 1; }
+    .countdown-ring .days-label { font-size: 8px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+
+    /* ══════════ CATEGORY SECTIONS ══════════ */
+    .category-section { margin-top: 48px; }
+    .category-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .category-icon { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .category-header h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+    .category-header .cat-count { margin-left: auto; font-size: 12px; font-family: 'Space Grotesk', monospace; color: var(--text-dim); padding: 4px 12px; border-radius: 100px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); }
+    .special-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .special-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 20px; display: flex; align-items: center; gap: 14px;
+      transition: all 0.35s cubic-bezier(0.4,0,0.2,1); backdrop-filter: blur(20px);
+      position: relative; overflow: hidden;
+    }
+    .special-card:hover { transform: translateX(6px); border-color: var(--border-glow); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+    .special-card:hover .s-emoji { transform: scale(1.2) rotate(8deg); }
+    .special-card .s-emoji { font-size: 28px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; flex-shrink: 0; transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+    .special-card .s-info { flex: 1; }
+    .special-card .s-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .special-card .s-date { font-size: 12px; color: var(--text-sub); font-family: 'Space Grotesk', monospace; }
+
+    /* ══════════ MONTH GROUPS ══════════ */
+    .bday-month-group { margin-top: 32px; }
+    .month-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--text-dim); margin-bottom: 14px; padding: 6px 16px;
+      border-radius: 100px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    }
+
+    /* ══════════ MODAL ══════════ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px;
+      animation: modalFadeIn 0.3s ease-out;
+    }
+    .modal-overlay.open { display: flex; }
+    @keyframes modalFadeIn { from{opacity:0} to{opacity:1} }
+
+    .modal {
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      padding: 36px;
+      width: 100%;
+      max-width: 520px;
+      position: relative;
+      animation: modalSlideUp 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+    }
+    @keyframes modalSlideUp { from{opacity:0;transform:translateY(30px) scale(0.95)} to{opacity:1;transform:translateY(0) scale(1)} }
+
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      background: none; border: none; color: var(--text-sub);
+      font-size: 24px; cursor: pointer; width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 10px; transition: all 0.2s;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+
+    .modal h2 {
+      font-size: 22px; font-weight: 800; margin-bottom: 24px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .modal h2 .emoji { font-size: 28px; }
+
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block; font-size: 12px; font-weight: 600;
+      color: var(--text-sub); text-transform: uppercase;
+      letter-spacing: 0.08em; margin-bottom: 8px;
+    }
+    .form-input {
+      width: 100%; padding: 12px 16px; font-size: 14px;
+      font-family: 'Outfit', sans-serif; font-weight: 500;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 12px; color: var(--text); outline: none;
+      transition: all 0.3s;
+    }
+    .form-input:focus { border-color: var(--neon-purple); box-shadow: 0 0 0 3px rgba(139,92,246,0.15); }
+    .form-input::placeholder { color: var(--text-dim); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .form-select {
+      width: 100%; padding: 12px 16px; font-size: 14px;
+      font-family: 'Outfit', sans-serif; font-weight: 500;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 12px; color: var(--text); outline: none;
+      transition: all 0.3s; cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238888aa' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center;
+    }
+    .form-select:focus { border-color: var(--neon-purple); box-shadow: 0 0 0 3px rgba(139,92,246,0.15); }
+
+    .modal-actions { display: flex; gap: 10px; margin-top: 28px; justify-content: flex-end; }
+
+    /* ══════════ DELETE CONFIRM ══════════ */
+    .confirm-content { text-align: center; padding: 10px 0; }
+    .confirm-content .warn-icon { font-size: 48px; display: block; margin-bottom: 16px; }
+    .confirm-content p { color: var(--text-sub); font-size: 15px; margin-bottom: 4px; }
+    .confirm-content .name-highlight { color: var(--text); font-weight: 700; font-size: 18px; }
+
+    /* ══════════ ADD MEMBER PANEL (bottom) ══════════ */
+    .add-panel {
+      background: linear-gradient(135deg, rgba(139,92,246,0.06), rgba(0,180,255,0.04));
+      border: 1px solid rgba(139,92,246,0.15);
+      border-radius: 24px; padding: 32px; margin-top: 60px;
+      position: relative; overflow: hidden;
+    }
+    .add-panel::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink), var(--neon-blue));
+    }
+    .add-panel-header {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+    }
+    .add-panel-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .add-panel-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 640px) { .add-panel-grid { grid-template-columns: 1fr; } }
+
+    .add-panel .hint { font-size: 12px; color: var(--text-dim); margin-top: 14px; display: flex; align-items: center; gap: 6px; }
+
+    /* ══════════ TOAST ══════════ */
+    .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 300; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      padding: 14px 22px; border-radius: 14px;
+      background: var(--bg-card-solid); border: 1px solid var(--border-glow);
+      backdrop-filter: blur(20px); box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      font-size: 13px; font-weight: 600; color: var(--text);
+      display: flex; align-items: center; gap: 10px;
+      animation: toastIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      transition: all 0.3s;
+    }
+    .toast.out { animation: toastOut 0.3s ease-in forwards; }
+    @keyframes toastIn { from{opacity:0;transform:translateX(30px) scale(0.9)} to{opacity:1;transform:translateX(0) scale(1)} }
+    @keyframes toastOut { to{opacity:0;transform:translateX(30px) scale(0.9)} }
+
+    /* ══════════ PARTICLES ══════════ */
+    .particle {
+      position: fixed; width: 3px; height: 3px; border-radius: 50%;
+      pointer-events: none; z-index: 0; animation: particleFloat linear infinite;
+    }
+    @keyframes particleFloat { 0%{transform:translateY(100vh) scale(0);opacity:0} 10%{opacity:1} 90%{opacity:0.8} 100%{transform:translateY(-100px) scale(1);opacity:0} }
+
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
+
+    /* ══════════ FOOTER ══════════ */
+    .footer { text-align: center; padding: 48px 0 32px; border-top: 1px solid var(--border); margin-top: 80px; }
+    .footer p { font-size: 13px; color: var(--text-dim); }
+    .footer .heart { display: inline-block; color: var(--neon-pink); animation: heartbeat 1.4s ease-in-out infinite; }
+    @keyframes heartbeat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.25)} 30%{transform:scale(1)} 45%{transform:scale(1.15)} }
+
+    /* ══════════ RESPONSIVE ══════════ */
+    @media (max-width: 768px) {
+      .navbar { padding: 12px 16px; }
+      .hero { padding: 100px 16px 60px; min-height: 90vh; }
+      .hero h1 { font-size: 32px; letter-spacing: -1px; }
+      .hero-stats { gap: 20px; }
+      .hero-stat-value { font-size: 32px; }
+      .content { padding: 0 16px 60px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .special-grid { grid-template-columns: 1fr; }
+      .spotlight-section { padding: 20px; }
+      .filter-bar { padding: 12px 8px; gap: 4px; }
+      .filter-btn { padding: 8px 16px; font-size: 12px; }
+      .modal { padding: 24px; margin: 16px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .mesh-bg,.stars,.particle,#confetti,.navbar,.scroll-indicator,.filter-bar,.card-actions,.add-panel,.toast-container { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .hero { min-height: auto; padding: 40px 0; }
+      .event-card,.special-card,.spotlight-section { background: #fff; border: 1px solid #ddd; box-shadow: none; backdrop-filter: none; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(139,92,246,0.5); }
+  </style>
+</head>
+<body>
+
+<div class="mesh-bg"><canvas id="meshCanvas"></canvas></div>
+<div class="stars" id="starsContainer"></div>
+<canvas id="confetti"></canvas>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand"><div class="dot"></div><span>Datas do Time</span></div>
+  <div class="nav-right">
+    <div class="nav-date" id="nav-date"></div>
+  </div>
+</nav>
+
+<!-- Modal: Add/Edit Member -->
+<div class="modal-overlay" id="modal-member">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-member')">&times;</button>
+    <h2><span class="emoji" id="modal-emoji">➕</span> <span id="modal-title">Novo Membro</span></h2>
+    <div class="form-group">
+      <label for="input-name">Nome</label>
+      <input type="text" class="form-input" id="input-name" placeholder="Ex: Fernanda Souza">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Dia do Aniversário</label>
+        <select class="form-select" id="input-bday-day"><option value="">Dia</option></select>
+      </div>
+      <div class="form-group">
+        <label>Mês do Aniversário</label>
+        <select class="form-select" id="input-bday-month"><option value="">Mês</option></select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="input-admission">Data de Admissão (opcional)</label>
+      <input type="date" class="form-input" id="input-admission">
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal('modal-member')">Cancelar</button>
+      <button class="btn btn-primary" id="btn-save-member" onclick="saveMember()">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Confirm Delete -->
+<div class="modal-overlay" id="modal-delete">
+  <div class="modal" style="max-width:420px">
+    <button class="modal-close" onclick="closeModal('modal-delete')">&times;</button>
+    <div class="confirm-content">
+      <span class="warn-icon">⚠️</span>
+      <p>Tem certeza que quer remover</p>
+      <p class="name-highlight" id="delete-name"></p>
+      <p style="margin-top:8px">do time?</p>
+    </div>
+    <div class="modal-actions" style="justify-content:center">
+      <button class="btn" onclick="closeModal('modal-delete')">Cancelar</button>
+      <button class="btn btn-danger" id="btn-confirm-delete" onclick="confirmDelete()">🗑️ Remover</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-badge"><div class="pulse-dot"></div> Calendário Atualizado</div>
+    <h1>Nunca esqueça uma<br><span class="gradient-text">data especial</span></h1>
+    <p>Aniversários, admissões e celebrações profissionais do nosso time — tudo num só lugar.</p>
+    <div class="hero-stats" id="hero-stats"></div>
+    <div class="scroll-indicator"><span>Scroll</span><div class="arrow"></div></div>
+  </section>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" onclick="setFilter('all',this)"><span>✨ Todos</span></button>
+      <button class="filter-btn" onclick="setFilter('birthday',this)"><span>🎂 Aniversários</span></button>
+      <button class="filter-btn" onclick="setFilter('admission',this)"><span>💼 Admissões</span></button>
+      <button class="filter-btn" onclick="setFilter('holiday',this)"><span>🌟 Datas Especiais</span></button>
+    </div>
+
+    <div id="spotlight"></div>
+    <div id="events-list"></div>
+    <div id="special-catalog"></div>
+
+    <!-- Add Member Panel -->
+    <div class="add-panel">
+      <div class="add-panel-header">
+        <div class="add-panel-title">👥 Gerenciar Time</div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-danger" onclick="resetToDefaults()">↺ Resetar para padrão</button>
+          <button class="btn btn-primary" onclick="openAddModal()">➕ Adicionar Membro</button>
+        </div>
+      </div>
+      <p style="font-size:14px;color:var(--text-sub);margin-bottom:16px">Adicione, edite ou remova membros passando o mouse nos cards acima. Os dados ficam salvos no seu navegador.</p>
+      <div class="hint">💾 Dados persistidos automaticamente via localStorage</div>
+    </div>
+
+    <footer class="footer">
+      <p>Feito com <span class="heart">❤️</span> para o time · <span id="yr"></span></p>
+    </footer>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════════
+
+const DEFAULT_MEMBERS = [
+  { id:1,  name:"Beatriz",      bday:"11-14", admission:"" },
+  { id:2,  name:"Jessica",      bday:"11-30", admission:"" },
+  { id:3,  name:"Gabi",         bday:"12-19", admission:"" },
+  { id:4,  name:"Ana Carolina", bday:"02-14", admission:"" },
+  { id:7,  name:"Ruan",         bday:"03-29", admission:"" },
+  { id:8,  name:"Gerson",       bday:"07-03", admission:"" },
+  { id:9,  name:"Gui",          bday:"07-22", admission:"" },
+  { id:10, name:"Otávio",       bday:"09-19", admission:"" },
+  { id:11, name:"Herlander",    bday:"10-02", admission:"" },
+  { id:12, name:"João",         bday:"10-24", admission:"" },
+  { id:13, name:"Marlos",       bday:"10-09", admission:"" },
+  { id:14, name:"Roni",         bday:"05-09", admission:"" },
+  { id:15, name:"Luzi",         bday:"07-19", admission:"" },
+];
+
+const SPECIAL = [
+  { d:1,  m:4,  name:"Dia do Profissional de TI",       icon:"💻", cat:"ti",    color:"#00b4ff" },
+  { d:19, m:10, name:"Dia do Profissional de TI",       icon:"🖥️", cat:"ti",    color:"#00b4ff" },
+  { d:15, m:7,  name:"Dia do Programador",              icon:"👨‍💻", cat:"ti",    color:"#8b5cf6" },
+  { d:30, m:11, name:"Dia da Segurança da Informação",  icon:"🔒", cat:"ti",    color:"#00ff88" },
+  { d:20, m:4,  name:"Dia do Pedagogo",                 icon:"📚", cat:"edu",   color:"#ff6b9d" },
+  { d:15, m:10, name:"Dia do Professor",                icon:"🏫", cat:"edu",   color:"#ff8a65" },
+  { d:6,  m:8,  name:"Dia do Profissional de Educação", icon:"🎓", cat:"edu",   color:"#e040fb" },
+  { d:27, m:8,  name:"Dia do Psicólogo",                icon:"🧠", cat:"psi",   color:"#7c4dff" },
+  { d:15, m:5,  name:"Dia do Assistente Social",        icon:"🤝", cat:"social",color:"#ffc83d" },
+  { d:12, m:3,  name:"Dia do Assistente Social",        icon:"🤝", cat:"social",color:"#ffc83d" },
+  { d:26, m:7,  name:"Dia do CEO / Diretor",            icon:"👔", cat:"gestao",color:"#00ffe5" },
+  { d:9,  m:9,  name:"Dia do Administrador",            icon:"🏢", cat:"gestao",color:"#64ffda" },
+  { d:14, m:11, name:"Dia do Empreendedor",             icon:"🚀", cat:"gestao",color:"#ffd740" },
+  { d:8,  m:6,  name:"Dia do Administrador de Empresas",icon:"📊", cat:"gestao",color:"#1de9b6" },
+  { d:8,  m:3,  name:"Dia Internacional da Mulher",     icon:"💜", cat:"geral", color:"#e040fb" },
+  { d:1,  m:5,  name:"Dia do Trabalho",                 icon:"🛠️", cat:"geral", color:"#ff5252" },
+  { d:12, m:6,  name:"Dia dos Namorados",               icon:"💕", cat:"geral", color:"#ff1744" },
+  { d:5,  m:8,  name:"Dia Nacional da Saúde",           icon:"❤️", cat:"geral", color:"#ff5252" },
+  { d:20, m:11, name:"Dia da Consciência Negra",        icon:"✊", cat:"geral", color:"#ffab40" },
+  { d:25, m:12, name:"Natal",                           icon:"🎄", cat:"geral", color:"#43e97b" },
+  { d:1,  m:1,  name:"Ano Novo",                        icon:"🎆", cat:"geral", color:"#ffc83d" },
+];
+
+const MONTHS_FULL = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const GRADIENTS = [
+  ["#ff2d78","#ff6b9d"],["#8b5cf6","#a78bfa"],["#00b4ff","#38bdf8"],
+  ["#00ff88","#34d399"],["#ffc83d","#fbbf24"],["#e040fb","#c084fc"],
+  ["#00ffe5","#2dd4bf"],["#ff5252","#fb7185"],
+];
+
+const STORE_KEY = "team_dates_v5";
+let members = loadMembers();
+let currentFilter = "all";
+let editingMemberId = null;
+let deletingMemberId = null;
+
+// ════════════════════════════════════════════════
+// PERSISTENCE
+// ════════════════════════════════════════════════
+
+function loadMembers() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (data && Array.isArray(data) && data.length > 0) return data;
+  } catch(e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+}
+
+function saveMembers() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(members));
+}
+
+function resetToDefaults() {
+  if (!confirm("Isso vai apagar todos os membros salvos no seu navegador e voltar para a lista padrão do arquivo. Continuar?")) return;
+  members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+  saveMembers();
+  render();
+  showToast("↺ Dados resetados para o padrão!");
+}
+
+// ════════════════════════════════════════════════
+// UTILS
+// ════════════════════════════════════════════════
+
+function initials(n) { return n.trim().split(/\s+/).slice(0,2).map(w=>w[0].toUpperCase()).join(""); }
+
+function daysUntil(m, d) {
+  const t = new Date(); t.setHours(0,0,0,0);
+  let x = new Date(t.getFullYear(), m-1, d);
+  if (x < t) x = new Date(t.getFullYear()+1, m-1, d);
+  return Math.round((x - t) / 86400000);
+}
+
+function fmtFull(m, d) { return `${String(d).padStart(2,"0")} de ${MONTHS_FULL[m-1]}`; }
+function fmtShort(m, d) { return `${String(d).padStart(2,"0")}/${String(m).padStart(2,"0")}`; }
+function nextMonth(m, d) {
+  const t = new Date(); t.setHours(0,0,0,0);
+  let x = new Date(t.getFullYear(), m-1, d);
+  if (x < t) x = new Date(t.getFullYear()+1, m-1, d);
+  return x.getMonth();
+}
+
+function tenureLabel(admStr) {
+  if (!admStr) return "";
+  const [y, mo, d] = admStr.split("-").map(Number);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const start = new Date(y, mo-1, d);
+  let years = today.getFullYear() - start.getFullYear();
+  let months = today.getMonth() - start.getMonth();
+  if (today.getDate() < d) months--;
+  if (months < 0) { years--; months += 12; }
+  if (years < 0) return "menos de 1 mês";
+  const yP = years > 0 ? `${years} ano${years!==1?'s':''}` : "";
+  const mP = months > 0 ? `${months} ${months!==1?'meses':'mês'}` : "";
+  return [yP, mP].filter(Boolean).join(" e ") || "menos de 1 mês";
+}
+
+// ════════════════════════════════════════════════
+// BUILD EVENTS
+// ════════════════════════════════════════════════
+
+function buildEvents() {
+  const ev = [];
+  members.forEach((m, i) => {
+    if (m.bday) {
+      const [mo, dy] = m.bday.split("-").map(Number);
+      ev.push({
+        type:"birthday", name:m.name, icon:"🎂", memberId:m.id,
+        dateShort:fmtShort(mo,dy), dateFull:fmtFull(mo,dy),
+        days:daysUntil(mo,dy), month:nextMonth(mo,dy), idx:i, mo, dy
+      });
+    }
+    if (m.admission) {
+      const [y, mo, dy] = m.admission.split("-").map(Number);
+      if (y > 1900) {
+        ev.push({
+          type:"admission", name:m.name, icon:"💼", memberId:m.id,
+          dateShort:fmtShort(mo,dy), dateFull:fmtFull(mo,dy),
+          days:daysUntil(mo,dy), month:nextMonth(mo,dy), idx:i, mo, dy,
+          tenure: tenureLabel(m.admission)
+        });
+      }
+    }
+  });
+  SPECIAL.forEach(s => {
+    ev.push({
+      type:"holiday", name:s.name, icon:s.icon, cat:s.cat, color:s.color,
+      dateShort:fmtShort(s.m,s.d), dateFull:fmtFull(s.m,s.d),
+      days:daysUntil(s.m,s.d), month:nextMonth(s.m,s.d), mo:s.m, dy:s.d, idx:-1
+    });
+  });
+  return ev.sort((a,b) => a.days - b.days);
+}
+
+// ════════════════════════════════════════════════
+// RENDER
+// ════════════════════════════════════════════════
+
+function countdownRingHTML(days, color) {
+  const r = 22, circ = 2*Math.PI*r;
+  const pct = Math.max(0, 1 - days/365);
+  const offset = circ * (1 - pct);
+  return `<div class="countdown-ring"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="${r}"/><circle class="progress" cx="26" cy="26" r="${r}" stroke="${color}" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/></svg><div class="days-num" style="color:${color}">${days}<span class="days-label">${days===1?'dia':'dias'}</span></div></div>`;
+}
+
+function badgeHTML(days) {
+  if (days === 0) return `<span class="badge badge-today">🎉 HOJE!</span>`;
+  if (days <= 3)  return `<span class="badge badge-soon">Em ${days}d</span>`;
+  if (days <= 7)  return `<span class="badge badge-soon">Em ${days} dias</span>`;
+  return "";
+}
+
+function catLabel(c) {
+  const l = { ti:"💻 TI", edu:"📚 Educação", psi:"🧠 Psicologia", social:"🤝 Social", gestao:"👔 Gestão", geral:"🌟 Geral" };
+  return l[c] || c;
+}
+
+function cardHTML(ev, i) {
+  const isToday = ev.days === 0;
+  const isSoon = ev.days > 0 && ev.days <= 7;
+  let cls = "event-card";
+  if (isToday) cls += " is-today";
+  else if (isSoon) cls += " is-soon";
+
+  let avatarContent, actionsHTML = "";
+  if (ev.type === "holiday") {
+    const bg = ev.color || "#8b5cf6";
+    avatarContent = `<div class="avatar hol" style="background:linear-gradient(135deg,${bg},${bg}88);border-radius:16px">${ev.icon}</div><div class="avatar-glow" style="background:${bg}"></div>`;
+  } else {
+    const g = GRADIENTS[ev.idx % GRADIENTS.length];
+    avatarContent = `<div class="avatar bday" style="background:linear-gradient(135deg,${g[0]},${g[1]})">${initials(members[ev.idx].name)}</div><div class="avatar-glow" style="background:${g[0]}"></div>`;
+    actionsHTML = `<div class="card-actions">
+      <button class="btn btn-icon btn-ghost" onclick="openEditModal(${ev.memberId})" title="Editar">✏️</button>
+      <button class="btn btn-icon btn-ghost" onclick="openDeleteModal(${ev.memberId})" title="Excluir" style="color:var(--neon-red)">🗑️</button>
+    </div>`;
+  }
+
+  const typeLbl = ev.type === "birthday" ? "🎂 Aniversário" :
+                  ev.type === "admission" ? `💼 Admissão${ev.tenure ? ' · ' + ev.tenure : ''}` :
+                  catLabel(ev.cat);
+
+  const ringColor = isToday ? "#00ff88" : isSoon ? "#ff8a00" : ev.color || "#8b5cf6";
+
+  return `<div class="${cls}" style="animation-delay:${i*0.06}s">
+    ${actionsHTML}
+    ${avatarContent}
+    <div class="card-info">
+      <div class="card-name">${ev.name}</div>
+      <div class="card-sub"><span>${ev.dateFull}</span><span class="sep"></span><span>${typeLbl}</span></div>
+    </div>
+    ${isToday || isSoon ? badgeHTML(ev.days) : countdownRingHTML(ev.days, ringColor)}
+  </div>`;
+}
+
+function render() {
+  const all = buildEvents();
+  let events = currentFilter === "all" ? all : all.filter(e => e.type === currentFilter);
+
+  const todayN = all.filter(e=>e.days===0).length;
+  const weekN  = all.filter(e=>e.days>0&&e.days<=7).length;
+  document.getElementById("hero-stats").innerHTML = `
+    <div class="hero-stat"><div class="hero-stat-value green">${todayN}</div><div class="hero-stat-label">Hoje</div></div>
+    <div class="hero-stat"><div class="hero-stat-value pink">${weekN}</div><div class="hero-stat-label">Esta semana</div></div>
+    <div class="hero-stat"><div class="hero-stat-value blue">${members.length}</div><div class="hero-stat-label">Membros</div></div>
+  `;
+
+  // Spotlight
+  const upcoming = events.filter(e => e.days <= 30);
+  const spotEl = document.getElementById("spotlight");
+  if (upcoming.length) {
+    spotEl.innerHTML = `<div class="spotlight-section">
+      <div class="spotlight-header">
+        <div class="spotlight-badge"><div class="live"></div> Próximos 30 dias</div>
+        <div class="spotlight-count">${upcoming.length} evento${upcoming.length>1?'s':''}</div>
+      </div>
+      <div class="cards-grid">${upcoming.map((e,i)=>cardHTML(e,i)).join("")}</div>
+    </div>`;
+  } else {
+    spotEl.innerHTML = `<div class="spotlight-section">
+      <div class="spotlight-header"><div class="spotlight-badge"><div class="live"></div> Próximos 30 dias</div></div>
+      <p style="color:var(--text-dim);font-size:14px;padding:20px 0">Nenhum evento próximo para este filtro 🗓️</p>
+    </div>`;
+  }
+
+  // Later events grouped by month
+  const later = events.filter(e => e.days > 30);
+  const listEl = document.getElementById("events-list");
+  if (later.length) {
+    const months = {};
+    later.forEach(e => { if (!months[e.month]) months[e.month] = []; months[e.month].push(e); });
+    let html = `<div class="section-title"><div class="line right"></div><h2>📆 Mais Adiante</h2><div class="line"></div></div>`;
+    const now = new Date().getMonth();
+    const sortedKeys = Object.keys(months).sort((a,b) => ((parseInt(a)-now+12)%12) - ((parseInt(b)-now+12)%12));
+    let cardIdx = upcoming.length;
+    sortedKeys.forEach(mKey => {
+      html += `<div class="bday-month-group"><div class="month-label">📅 ${MONTHS_FULL[parseInt(mKey)]}</div><div class="cards-grid">`;
+      months[mKey].forEach(e => { html += cardHTML(e, cardIdx++); });
+      html += `</div></div>`;
+    });
+    listEl.innerHTML = html;
+  } else {
+    listEl.innerHTML = "";
+  }
+
+  renderCatalog();
+  if (todayN > 0) launchConfetti();
+  setTimeout(initScrollReveal, 100);
+}
+
+function renderCatalog() {
+  const cats = [
+    { key:"ti", label:"Tecnologia da Informação", icon:"💻", bg:"rgba(0,180,255,0.08)", border:"rgba(0,180,255,0.15)" },
+    { key:"edu", label:"Pedagoga / Educação", icon:"📚", bg:"rgba(255,107,157,0.08)", border:"rgba(255,107,157,0.15)" },
+    { key:"psi", label:"Psicóloga", icon:"🧠", bg:"rgba(124,77,255,0.08)", border:"rgba(124,77,255,0.15)" },
+    { key:"social", label:"Assistente Social", icon:"🤝", bg:"rgba(255,200,61,0.08)", border:"rgba(255,200,61,0.15)" },
+    { key:"gestao", label:"Gestão / CEO / Dono", icon:"👔", bg:"rgba(0,255,229,0.08)", border:"rgba(0,255,229,0.15)" },
+    { key:"geral", label:"Datas Comemorativas", icon:"🌟", bg:"rgba(255,82,82,0.08)", border:"rgba(255,82,82,0.15)" },
+  ];
+
+  let html = `<div class="section-title" style="margin-top:80px"><div class="line right"></div><h2>📋 Catálogo de Datas Profissionais</h2><div class="line"></div></div>`;
+
+  cats.forEach(cat => {
+    const dates = SPECIAL.filter(s => s.cat === cat.key).sort((a,b)=>a.m===b.m?a.d-b.d:a.m-b.m);
+    if (!dates.length) return;
+    html += `<div class="category-section"><div class="category-header"><div class="category-icon" style="background:${cat.bg};border:1px solid ${cat.border}">${cat.icon}</div><h3>${cat.label}</h3><span class="cat-count">${dates.length} data${dates.length>1?'s':''}</span></div><div class="special-grid">`;
+    dates.forEach((d,i) => {
+      const days = daysUntil(d.m, d.d);
+      html += `<div class="special-card" style="animation-delay:${i*0.06}s"><div style="position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px;background:${d.color}"></div><div class="s-emoji" style="background:${d.color}12">${d.icon}</div><div class="s-info"><div class="s-name">${d.name}</div><div class="s-date">${fmtFull(d.m,d.d)}</div></div>${days===0?`<span class="badge badge-today">HOJE!</span>`:days<=7?`<span class="badge badge-soon">${days}d</span>`:countdownRingHTML(days,d.color)}</div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  // Birthday list by month
+  html += `<div class="section-title" style="margin-top:80px"><div class="line right"></div><h2>🎂 Aniversários do Time</h2><div class="line"></div></div>`;
+  const byMonth = {};
+  members.forEach((m,i) => {
+    if (!m.bday) return;
+    const mo = parseInt(m.bday.split("-")[0]);
+    if (!byMonth[mo]) byMonth[mo] = [];
+    byMonth[mo].push({...m, idx:i});
+  });
+  Object.keys(byMonth).sort((a,b)=>parseInt(a)-parseInt(b)).forEach(mo => {
+    const moNum = parseInt(mo);
+    html += `<div class="bday-month-group"><div class="month-label">🗓️ ${MONTHS_FULL[moNum-1]}</div><div class="special-grid">`;
+    byMonth[mo].sort((a,b)=>parseInt(a.bday.split("-")[1])-parseInt(b.bday.split("-")[1])).forEach((m,i) => {
+      const [mmo,ddy] = m.bday.split("-").map(Number);
+      const days = daysUntil(mmo,ddy);
+      const g = GRADIENTS[m.idx % GRADIENTS.length];
+      html += `<div class="special-card" style="animation-delay:${i*0.06}s">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px;background:${g[0]}"></div>
+        <div class="avatar bday" style="background:linear-gradient(135deg,${g[0]},${g[1]});width:44px;height:44px;border-radius:12px;font-size:14px">${initials(m.name)}</div>
+        <div class="s-info"><div class="s-name">${m.name}</div><div class="s-date">${fmtFull(mmo,ddy)}</div></div>
+        <div class="card-actions" style="position:static;opacity:1;transform:none">
+          <button class="btn btn-icon btn-ghost btn-sm" onclick="openEditModal(${m.id})" title="Editar">✏️</button>
+          <button class="btn btn-icon btn-ghost btn-sm" onclick="openDeleteModal(${m.id})" title="Excluir" style="color:var(--neon-red)">🗑️</button>
+        </div>
+        ${days===0?`<span class="badge badge-today">HOJE!</span>`:days<=7?`<span class="badge badge-soon">${days}d</span>`:countdownRingHTML(days,g[0])}
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  document.getElementById("special-catalog").innerHTML = html;
+}
+
+// ════════════════════════════════════════════════
+// FILTER
+// ════════════════════════════════════════════════
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+// ════════════════════════════════════════════════
+// MODAL: ADD / EDIT
+// ════════════════════════════════════════════════
+
+function populateDayMonthSelects() {
+  const dayEl = document.getElementById("input-bday-day");
+  const monEl = document.getElementById("input-bday-month");
+  dayEl.innerHTML = '<option value="">Dia</option>';
+  for (let d = 1; d <= 31; d++) dayEl.innerHTML += `<option value="${String(d).padStart(2,'0')}">${String(d).padStart(2,'0')}</option>`;
+  monEl.innerHTML = '<option value="">Mês</option>';
+  MONTHS_FULL.forEach((m,i) => monEl.innerHTML += `<option value="${String(i+1).padStart(2,'0')}">${m}</option>`);
+}
+
+function openAddModal() {
+  editingMemberId = null;
+  document.getElementById("modal-emoji").textContent = "➕";
+  document.getElementById("modal-title").textContent = "Novo Membro";
+  document.getElementById("input-name").value = "";
+  document.getElementById("input-bday-day").value = "";
+  document.getElementById("input-bday-month").value = "";
+  document.getElementById("input-admission").value = "";
+  document.getElementById("btn-save-member").innerHTML = "➕ Adicionar";
+  openModal("modal-member");
+  setTimeout(() => document.getElementById("input-name").focus(), 300);
+}
+
+function openEditModal(id) {
+  const m = members.find(x => x.id === id);
+  if (!m) return;
+  editingMemberId = id;
+  document.getElementById("modal-emoji").textContent = "✏️";
+  document.getElementById("modal-title").textContent = "Editar Membro";
+  document.getElementById("input-name").value = m.name;
+  if (m.bday) {
+    const [mo, dy] = m.bday.split("-");
+    document.getElementById("input-bday-day").value = dy;
+    document.getElementById("input-bday-month").value = mo;
+  } else {
+    document.getElementById("input-bday-day").value = "";
+    document.getElementById("input-bday-month").value = "";
+  }
+  document.getElementById("input-admission").value = m.admission || "";
+  document.getElementById("btn-save-member").innerHTML = "💾 Salvar";
+  openModal("modal-member");
+  setTimeout(() => document.getElementById("input-name").focus(), 300);
+}
+
+function saveMember() {
+  const name = document.getElementById("input-name").value.trim();
+  if (!name) { showToast("⚠️ Informe o nome do membro"); return; }
+  const day = document.getElementById("input-bday-day").value;
+  const mon = document.getElementById("input-bday-month").value;
+  const bday = (day && mon) ? `${mon}-${day}` : "";
+  const admission = document.getElementById("input-admission").value;
+
+  if (editingMemberId !== null) {
+    const idx = members.findIndex(x => x.id === editingMemberId);
+    if (idx === -1) return;
+    members[idx].name = name;
+    members[idx].bday = bday;
+    members[idx].admission = admission;
+    saveMembers();
+    closeModal("modal-member");
+    render();
+    showToast(`✅ ${name} atualizado com sucesso!`);
+  } else {
+    members.push({ id: Date.now(), name, bday, admission });
+    saveMembers();
+    closeModal("modal-member");
+    render();
+    showToast(`🎉 ${name} adicionado ao time!`);
+  }
+}
+
+// ════════════════════════════════════════════════
+// MODAL: DELETE
+// ════════════════════════════════════════════════
+
+function openDeleteModal(id) {
+  const m = members.find(x => x.id === id);
+  if (!m) return;
+  deletingMemberId = id;
+  document.getElementById("delete-name").textContent = m.name;
+  openModal("modal-delete");
+}
+
+function confirmDelete() {
+  const m = members.find(x => x.id === deletingMemberId);
+  if (!m) return;
+  const name = m.name;
+  members = members.filter(x => x.id !== deletingMemberId);
+  saveMembers();
+  closeModal("modal-delete");
+  render();
+  showToast(`🗑️ ${name} removido do time`);
+}
+
+// ════════════════════════════════════════════════
+// MODAL HELPERS
+// ════════════════════════════════════════════════
+
+function openModal(id) {
+  document.getElementById(id).classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+// Close modal on overlay click
+document.querySelectorAll(".modal-overlay").forEach(el => {
+  el.addEventListener("click", e => {
+    if (e.target === el) closeModal(el.id);
+  });
+});
+
+// Close modal on Escape
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    document.querySelectorAll(".modal-overlay.open").forEach(el => closeModal(el.id));
+  }
+});
+
+// ════════════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════════════
+
+function showToast(message) {
+  const container = document.getElementById("toast-container");
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.innerHTML = message;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.classList.add("out");
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+// ════════════════════════════════════════════════
+// MESH BG
+// ════════════════════════════════════════════════
+
+function initMeshBg() {
+  const c = document.getElementById("meshCanvas");
+  const ctx = c.getContext("2d");
+  let w, h;
+  function resize() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; }
+  resize();
+  window.addEventListener("resize", resize);
+
+  const blobs = [
+    { x:0.15, y:0.2, r:350, color:"rgba(139,92,246,0.10)", vx:0.0003, vy:0.0004 },
+    { x:0.85, y:0.3, r:300, color:"rgba(0,180,255,0.08)",  vx:-0.0004, vy:0.0003 },
+    { x:0.5,  y:0.8, r:400, color:"rgba(255,45,120,0.07)", vx:0.0002, vy:-0.0003 },
+    { x:0.3,  y:0.6, r:250, color:"rgba(0,255,136,0.05)",  vx:-0.0003, vy:-0.0002 },
+  ];
+
+  let t = 0;
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    t += 0.008;
+    blobs.forEach(b => {
+      const bx = (b.x + Math.sin(t*(b.vx*1000)+b.x*10)*0.08)*w;
+      const by = (b.y + Math.cos(t*(b.vy*1000)+b.y*10)*0.08)*h;
+      const grad = ctx.createRadialGradient(bx, by, 0, bx, by, b.r);
+      grad.addColorStop(0, b.color);
+      grad.addColorStop(1, "transparent");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ════════════════════════════════════════════════
+// STARS
+// ════════════════════════════════════════════════
+
+function initStars() {
+  const container = document.getElementById("starsContainer");
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement("div");
+    star.style.cssText = `position:absolute;width:${Math.random()*2+1}px;height:${Math.random()*2+1}px;background:#fff;border-radius:50%;top:${Math.random()*100}%;left:${Math.random()*100}%;opacity:${Math.random()*0.4+0.1};animation:starTwinkle ${Math.random()*4+3}s ease-in-out ${Math.random()*5}s infinite;`;
+    container.appendChild(star);
+  }
+  const style = document.createElement("style");
+  style.textContent = `@keyframes starTwinkle{0%,100%{opacity:0.1;transform:scale(1)}50%{opacity:0.6;transform:scale(1.5)}}`;
+  document.head.appendChild(style);
+}
+
+// ════════════════════════════════════════════════
+// PARTICLES
+// ════════════════════════════════════════════════
+
+function initParticles() {
+  const colors = ["#8b5cf6","#00b4ff","#ff2d78","#00ff88","#ffc83d"];
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+    const c = colors[Math.floor(Math.random()*colors.length)];
+    const size = Math.random()*3+1;
+    p.style.cssText = `width:${size}px;height:${size}px;background:${c};box-shadow:0 0 ${size*3}px ${c};left:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*20}s;`;
+    document.body.appendChild(p);
+  }
+}
+
+// ════════════════════════════════════════════════
+// CONFETTI
+// ════════════════════════════════════════════════
+
+function launchConfetti() {
+  const c = document.getElementById("confetti");
+  const ctx = c.getContext("2d");
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ["#ff2d78","#8b5cf6","#00b4ff","#00ff88","#ffc83d","#e040fb","#ff8a65","#00ffe5"];
+  const particles = [];
+  for (let i = 0; i < 200; i++) {
+    particles.push({
+      x:Math.random()*c.width, y:Math.random()*c.height-c.height,
+      w:Math.random()*12+5, h:Math.random()*6+3,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      speed:Math.random()*4+2, angle:Math.random()*Math.PI*2,
+      spin:(Math.random()-0.5)*0.15, drift:(Math.random()-0.5)*2,
+      opacity:1, shape:Math.random()>0.5?"rect":"circle",
+    });
+  }
+  let frame = 0;
+  function animate() {
+    ctx.clearRect(0,0,c.width,c.height);
+    let alive = false;
+    particles.forEach(p => {
+      if (p.opacity <= 0) return;
+      alive = true;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle); ctx.globalAlpha = p.opacity; ctx.fillStyle = p.color;
+      if (p.shape==="circle") { ctx.beginPath(); ctx.arc(0,0,p.w/2,0,Math.PI*2); ctx.fill(); }
+      else { ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); }
+      ctx.restore();
+      p.y += p.speed; p.x += p.drift + Math.sin(frame*0.02+p.x)*0.5; p.angle += p.spin;
+      if (frame > 150) p.opacity -= 0.006;
+    });
+    frame++;
+    if (alive && frame < 500) requestAnimationFrame(animate);
+    else ctx.clearRect(0,0,c.width,c.height);
+  }
+  animate();
+}
+
+// ════════════════════════════════════════════════
+// SCROLL EFFECTS
+// ════════════════════════════════════════════════
+
+window.addEventListener("scroll", () => {
+  document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 50);
+});
+
+function initScrollReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.style.animationPlayState = "running";
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll(".event-card, .special-card").forEach(el => {
+    el.style.animationPlayState = "paused";
+    observer.observe(el);
+  });
+}
+
+// ════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════
+
+document.getElementById("nav-date").textContent = new Date().toLocaleDateString("pt-BR", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+populateDayMonthSelects();
+initMeshBg();
+initStars();
+initParticles();
+render();
+
+window.addEventListener("resize", () => {
+  const c = document.getElementById("confetti");
+  c.width = window.innerWidth; c.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
